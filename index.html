@@ -1,0 +1,42 @@
+# Ai-India-
+Search &amp; create video images 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Message For You</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: linear-gradient(to right, #ff7e5f, #feb47b); color: white; padding: 50px; }
+        .box { background: rgba(20, 20, 20, 0.2); padding: 30px; border-radius: 15px; display: inline-block; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        h1 { margin-bottom: 10px; }
+        .share-btn { background-color: #25D366; color: white; border: none; padding: 12px 25px; font-size: 18px; border-radius: 25px; cursor: pointer; margin-top: 20px; text-decoration: none; display: inline-block; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <!-- Yahan URL se automatic naam pick hoga -->
+    <h1 id="sender-name">Welcome!</h1>
+    <p>Aapke liye ek special message hai. Have a wonderful day ahead!</p>
+    
+    <!-- WhatsApp Share Button -->
+    <a href="#" id="whatsapp-link" class="share-btn">WhatsApp par Share Karein</a>
+</div>
+
+<script>
+    // URL se name parameter read karne ke liye script
+    const urlParams = new URLSearchParams(window.location.search);
+    let name = urlParams.get('name') || "Mere Dost";
+    
+    // Screen par naam show karna
+    document.getElementById('sender-name').innerText = "✨ " + name + " Ki Taraf Se ✨";
+
+    // WhatsApp share link setup karna
+    let currentUrl = window.location.href.split('?')[0]; 
+    let shareText = encodeURIComponent("Dekho " + name + " ne aapke liye kya bheja hai! Niche link par click karein:\n" + currentUrl + "?name=" + name);
+    document.getElementById('whatsapp-link').href = "https://api.whatsapp.com/send?text=" + shareText;
+</script>
+
+</body>
+</html>
